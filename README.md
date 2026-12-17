@@ -28,6 +28,24 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 ```
 
+## Hazır ikili (Rust gerekmez)
+
+[Sürümler](https://github.com/necmettincimen/evren-rs/releases/latest) sayfasında Windows
+(`x86_64-pc-windows-gnu`, zip) ve Linux (`x86_64-unknown-linux-gnu`, tar.gz) ikilileri ve
+`SHA256SUMS.txt` var. macOS için kaynaktan derle.
+
+Linux:
+
+```bash
+curl -LO https://github.com/necmettincimen/evren-rs/releases/download/v4.5.0/evren-v4.5.0-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf evren-v4.5.0-x86_64-unknown-linux-gnu.tar.gz
+install -m 755 evren-v4.5.0-x86_64-unknown-linux-gnu/evren ~/.local/bin/evren
+evren --version
+```
+
+Windows: zip'teki `evren.exe` dosyasını `%LOCALAPPDATA%\evren\bin` klasörüne koy, klasörü
+kullanıcı `PATH`'ine ekle, yeni terminalde `evren --version`.
+
 ## Kurulum (Windows)
 
 Yeni bilgisayarda önce Rust araç zinciri (GNU hedefi), MinGW araçları (`dlltool` için WinLibs)
@@ -94,3 +112,6 @@ and a role-based SDLC orchestrator. Behaviour parity with the Python version is 
 compatibility test suite that uses the Python CLI as the oracle. MIT licensed.
 
 Full technical overview: [docs/EVREN-overview.md](docs/EVREN-overview.md).
+
+Prebuilt binaries for Windows and Linux (with `SHA256SUMS.txt`) are on the
+[releases](https://github.com/necmettincimen/evren-rs/releases/latest) page; on macOS build from source.
