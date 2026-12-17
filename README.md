@@ -1,11 +1,22 @@
 # evren-rs
 
 EVREN CLI'ın Rust ile yeniden yazımı. Tek `evren` ikilisi; Python gerekmez.
-Python sürümü (`D:\Github\evren-cli`) ile aynı `.evren/` dosya biçimlerini, `evren --stdio`
+Python sürümü ([evren-cli](https://github.com/necmettincimen/evren-cli), 3.11.0'da arşivlendi) ile aynı `.evren/` dosya biçimlerini, `evren --stdio`
 protokolünü (v1, `protocol/stdio-v1.schema.json`) ve `evren -p` başsız kipini kullanır.
 
 Kullananlar: evren-sdlc (`evren --stdio --role R --task-ref T -w W --yes`) ve
 evren-vscode (`cliPath` ayarı, `evren --stdio --workspace W`).
+
+## Mimari
+
+| Crate | Görev |
+|---|---|
+| `evren-cli` | `evren` ikilisi: argümanlar, kipler (`--stdio`, `-p`, REPL) |
+| `evren-agent` | Ajan döngüsü: adım yürütme, araç kapıları, tekrar kırıcı, bağlam sıkıştırma, iz |
+| `evren-api` | EVREN LLM API / OpenAI uyumlu istemci: sohbet, model listesi, kota |
+| `evren-core` | Yapılandırma, izin ayarları, model kayıtları, gizli değer kasası, araçlar |
+| `evren-protocol` | `evren --stdio` NDJSON protokolü (v1) tipleri |
+| `evren-tui` | Etkileşimli terminal arayüzü ve slash komutları |
 
 ## Derleme
 
@@ -70,3 +81,16 @@ Yedekler silinmez; elle de geri konabilir.
 ## Durum
 
 Bu sürümde neyin çalıştığı ve kalan işler: [docs/surum-4.0.0-durum.md](docs/surum-4.0.0-durum.md).
+
+## English summary
+
+**evren-rs** is the Rust rewrite of the EVREN CLI, an AI coding assistant for the terminal with a
+Turkish-first UX. It ships as a single `evren` binary (no Python runtime) and keeps the same
+`.evren/` file formats, the versioned NDJSON editor protocol (`evren --stdio`, v1,
+[schema](protocol/stdio-v1.schema.json)) and the headless `evren -p` mode as the Python version.
+Every file change is shown as a diff and needs approval; tool calls go through permission rules,
+step/token budgets and a repeat breaker. Clients: [evren-vscode](https://github.com/necmettincimen/evren-vscode)
+and a role-based SDLC orchestrator. Behaviour parity with the Python version is checked by a
+compatibility test suite that uses the Python CLI as the oracle. MIT licensed.
+
+Full technical overview: [docs/EVREN-overview.md](docs/EVREN-overview.md).
